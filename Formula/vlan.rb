@@ -2,38 +2,38 @@
 class Vlan < Formula
   desc "Self-hosted virtual LAN with direct connections between devices"
   homepage "https://github.com/zephyr-zdz/vlan-releases"
-  version "0.6.0"
+  version "0.7.1"
   license :cannot_represent
 
   on_macos do
     on_arm do
-      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-darwin-arm64"
-      sha256 "5c174cdc0fe11e9e601dbd5ac3ff289ef503478bfb7e09e19ccfb440eacc545d"
+      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-darwin-arm64"
+      sha256 "c7f161125dd6e9c0e597f356aaffb58876173bda0e5cdbe017b086d0f1d82c16"
 
       resource "vlan-ui" do
-        url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-ui-darwin-arm64"
-        sha256 "7a3e0d23e40d638492bfa9b1a3cee9433f2171c249ae98fcb2990c6aa810d25a"
+        url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-ui-darwin-arm64"
+        sha256 "ed8edc380f295174490c09a0cce570f33753d1ffb0d3eedafe548c0707a01eee"
       end
     end
     on_intel do
-      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-darwin-amd64"
-      sha256 "7af2559f55b8992afb7631de3e8ba18b43d9c5246d6b26a191618a410620b082"
+      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-darwin-amd64"
+      sha256 "96754d06bd6ca69d435fe361366f161d071fbf10b6ca3c078650d6b19e5b9b3b"
 
       resource "vlan-ui" do
-        url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-ui-darwin-amd64"
-        sha256 "8fbb11f19f8359a1ce46a885af6244c25ed740601231ed3abbd18b3df42784fb"
+        url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-ui-darwin-amd64"
+        sha256 "425ff9044a09d0cacaa1c7bab30f9f5a18c638951e5d1239475845c62912178a"
       end
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-linux-arm64"
-      sha256 "9394e94e948e0dabf17590ba327fe2fb7dc7c51c217460ef5e054d4fa7efaac9"
+      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-linux-arm64"
+      sha256 "d6136b8230fff75717c42afcda031e0c3bdbe28e3b170632cc110d301a8c03ae"
     end
     on_intel do
-      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.6.0/vlan-linux-amd64"
-      sha256 "756dd27a82e4c5dbf116c57d870ccc5b569a6dd98ecb85c43cf84a406e046e1c"
+      url "https://github.com/zephyr-zdz/vlan-releases/releases/download/v0.7.1/vlan-linux-amd64"
+      sha256 "026f12349a1b396f7905eaff080c62ae3ad43cd55b5d79f6704a963a8901b929"
     end
   end
 
@@ -57,6 +57,6 @@ class Vlan < Formula
   end
 
   test do
-    assert_match "vlan, commit", shell_output("#{bin}/vlan version")
+    assert_match "vlan v#{version}, commit", shell_output("#{bin}/vlan version")
   end
 end
